@@ -1,0 +1,8 @@
+{
+  "label": "Async",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "rust/async/index"
+  }
+}

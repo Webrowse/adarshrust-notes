@@ -1,0 +1,8 @@
+{
+  "label": "Rust Concurrency",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "rust/concurrency/index"
+  }
+}

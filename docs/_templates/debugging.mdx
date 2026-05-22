@@ -1,0 +1,87 @@
+---
+title: "Debugging: [Problem Summary]"
+description: "Root cause and fix for [problem] — [brief context]."
+tags: [debugging, tag1, tag2]
+sidebar_position: 1
+difficulty: intermediate | advanced
+status: complete
+relevance:
+  interview: low | medium
+  production: high | medium
+---
+
+# Debugging: [Problem Summary]
+
+## Symptom
+
+What was the observable problem? Error message, behavior, or metric that triggered investigation.
+
+```
+[Error output / log line / metric anomaly]
+```
+
+## Environment
+
+Context that matters: Rust version, OS, library versions, load level, deployment environment.
+
+## Investigation
+
+The actual debugging steps. Include dead ends — they help the next person skip them.
+
+### Step 1: [What you checked first]
+
+```bash
+# Command used
+# Output
+```
+
+### Step 2: [What the output revealed]
+
+```
+# Relevant output
+```
+
+### Step 3: [Narrowing down]
+
+```rust
+// Minimal reproducer once the cause was suspected
+```
+
+## Root Cause
+
+One paragraph. What was actually wrong, at the deepest level you could identify.
+
+## Fix
+
+```rust
+// Before
+```
+
+```rust
+// After
+```
+
+**Why this fixes it:** _[Explanation]_
+
+## Prevention
+
+How to avoid this problem in the future. Code-level, process-level, or tooling suggestions.
+
+- _[Prevention measure 1]_
+- _[Prevention measure 2]_
+
+## Lesson Learned
+
+The one-line takeaway that belongs in your mental model going forward.
+
+> _[The lesson]_
+
+## Related
+
+import ConceptRef from '@site/src/components/ConceptRef';
+
+<ConceptRef
+  title="Underlying Concept"
+  href="/docs/section/note"
+  description="The concept that this bug involved"
+/>

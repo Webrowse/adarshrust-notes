@@ -1,0 +1,8 @@
+{
+  "label": "Memory",
+  "position": 7,
+  "link": {
+    "type": "doc",
+    "id": "rust/memory/index"
+  }
+}

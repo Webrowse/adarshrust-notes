@@ -1,0 +1,84 @@
+---
+title: "[Project Name]"
+description: "Technical overview of [project] — stack, key decisions, learnings."
+tags: [project, tag1, tag2]
+sidebar_position: 1
+status: complete | in-progress
+relevance:
+  interview: medium | low
+  production: high | medium
+---
+
+# [Project Name]
+
+**Status:** _[Active / Archived / Shipped]_
+**Stack:** _[Rust, Axum, SQLx, PostgreSQL, ...]_
+**Timeframe:** _[YYYY-MM to YYYY-MM]_
+
+## What Was Built
+
+One paragraph. The problem solved, the users, the scale. Not a pitch — a context-setter.
+
+## Architecture Overview
+
+```mermaid
+graph LR
+  A[Client] --> B[Axum API]
+  B --> C[(PostgreSQL)]
+  B --> D[Redis]
+```
+
+_[Narrative explanation of the diagram — why this shape, not another]_
+
+## Key Technical Decisions
+
+The decisions that shaped the system. Use [ADR format](../architecture.mdx) for decisions complex enough to warrant it.
+
+### [Decision 1]
+
+**Chose:** _X_  
+**Over:** _Y, Z_  
+**Why:** _..._
+
+### [Decision 2]
+
+**Chose:** _X_  
+**Over:** _Y, Z_  
+**Why:** _..._
+
+## What Worked Well
+
+Be specific. "Tokio worked great" is useless. "Tokio's `spawn_blocking` made it easy to integrate the legacy sync library without blocking the event loop" is useful.
+
+- _[Specific thing that worked]_
+- _[Specific thing that worked]_
+
+## What Didn't Work
+
+Equally specific. These are the most valuable notes.
+
+- _[Problem encountered]_ — what the actual issue was and how it was resolved or worked around
+- _[Problem encountered]_
+
+## Would Do Differently
+
+In retrospect, what would you change? This is not self-flagellation — it's an engineering improvement log.
+
+- _[Change and why]_
+
+## Lessons
+
+The portable lessons that apply to future projects, not just this one.
+
+1. _[Lesson 1]_
+2. _[Lesson 2]_
+
+## Related
+
+import ConceptRef from '@site/src/components/ConceptRef';
+
+<ConceptRef
+  title="Related Concept"
+  href="/docs/section/note"
+  description="Concept heavily used in this project"
+/>

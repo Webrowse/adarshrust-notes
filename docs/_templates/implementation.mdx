@@ -1,0 +1,99 @@
+---
+title: "Implementing X"
+description: "How to implement X in Rust — design decisions, code walkthrough, production considerations."
+tags: [tag1, tag2]
+sidebar_position: 1
+difficulty: intermediate | advanced
+status: draft | in-progress | complete
+relevance:
+  interview: high | medium | low
+  production: high | medium | low
+---
+
+# Implementing X
+
+**Goal:** One sentence — what are we building and why?
+
+## Problem & Constraints
+
+What problem does this solve? What are the constraints (performance, correctness, ergonomics)?
+
+## Design
+
+The chosen approach and why. What alternatives were considered and rejected?
+
+**Rejected alternatives:**
+- _Alternative A_ — why it doesn't fit
+- _Alternative B_ — why it doesn't fit
+
+## Implementation
+
+Walk through the code in logical sections. Explain decisions as they appear, not in a separate section.
+
+### Core types
+
+```rust
+```
+
+### Main logic
+
+```rust
+```
+
+### Error handling
+
+```rust
+```
+
+## Configuration & Setup
+
+```toml
+# Cargo.toml dependencies
+```
+
+```rust
+// Initialization code
+```
+
+## Testing
+
+Key test cases. Include both the happy path and the failure modes.
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn happy_path() {}
+
+    #[test]
+    fn handles_failure_case() {}
+}
+```
+
+## Production Considerations
+
+What changes between a working implementation and a production-ready one?
+
+- **Performance:** _[any hot paths, allocation patterns]_
+- **Error handling:** _[retry logic, circuit breaking]_
+- **Observability:** _[what to instrument]_
+- **Config:** _[what should be tunable at runtime]_
+
+## Common Mistakes
+
+```rust
+// Mistake: what people typically do wrong
+// Fix: the correct approach
+```
+
+## Related
+
+import ConceptRef from '@site/src/components/ConceptRef';
+
+<ConceptRef
+  title="Related Concept"
+  href="/docs/section/subsection/note"
+  description="Underlying concept this implementation relies on"
+/>

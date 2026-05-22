@@ -1,0 +1,38 @@
+---
+title: Lifetimes
+description: "Lifetime annotations — ensuring references don't outlive the data they point to."
+tags: [rust, ownership, lifetimes, borrow-checker]
+sidebar_position: 3
+difficulty: advanced
+status: draft
+---
+
+# Lifetimes
+
+:::note Draft
+This note is in progress.
+:::
+
+**TL;DR** Lifetimes are the borrow checker's way of tracking how long a reference is valid. In most cases they're inferred. You write them explicitly when the compiler can't figure out the relationship between input and output reference lifetimes.
+
+## Planned Coverage
+
+- Lifetime elision rules
+- Named lifetimes (`'a`) in function signatures
+- Lifetime bounds on structs
+- `'static` lifetime
+- Higher-rank trait bounds (HRTB) — `for<'a>`
+
+import ConceptRef from '@site/src/components/ConceptRef';
+
+<ConceptRef
+  title="Ownership Model"
+  href="/docs/rust/ownership/ownership-model"
+  description="Ownership rules that lifetimes enforce"
+/>
+
+<ConceptRef
+  title="Borrowing & References"
+  href="/docs/rust/ownership/borrowing"
+  description="The borrow rules that lifetimes annotate"
+/>

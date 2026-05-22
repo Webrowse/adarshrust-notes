@@ -1,0 +1,8 @@
+{
+  "label": "Event-Driven",
+  "position": 4,
+  "link": {
+    "type": "doc",
+    "id": "systems/event-driven/index"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Distributed",
+  "position": 3,
+  "link": {
+    "type": "doc",
+    "id": "systems/distributed/index"
+  }
+}

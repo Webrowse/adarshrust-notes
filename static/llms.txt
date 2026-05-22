@@ -1,0 +1,33 @@
+# adarshrust.notes
+
+> Personal technical knowledge base. Not a blog. Optimized for search and reference.
+
+## About
+
+This site contains engineering reference notes focused on:
+- Rust language internals (ownership, async/await, concurrency, patterns)
+- Backend engineering (databases, APIs, caching, messaging)
+- Async systems (Tokio runtime, event loops, channels)
+- Concurrency theory (atomics, lock-free structures, memory models)
+- System design (distributed systems, CAP theorem, scalability)
+- Software architecture (patterns, ADRs, trade-offs)
+- Interview preparation (Rust, system design, behavioral)
+
+## Structure
+
+Notes live under `/docs/` organized by topic. Each note has:
+- Front matter: title, description, tags, difficulty, status
+- TL;DR section
+- Core concept explanation with code examples
+- Gotchas
+- Related concepts (internal links)
+
+## Conventions
+
+- difficulty: beginner | intermediate | advanced
+- status: draft | in-progress | complete
+- tags: cross-section groupings at /docs/tags
+
+## Sitemap
+
+https://notes.adarshrust.com/sitemap.xml
