@@ -1,0 +1,16 @@
+---
+title: Linux
+sidebar_position: 0
+description: Linux kernel primitives that infrastructure is built on — namespaces, capabilities, privilege dropping, and process isolation.
+---
+
+# Linux
+
+The kernel-level building blocks that containers, sandboxes, and hardened daemons are made of. Reference notes on the primitives an infrastructure engineer reaches for when a process needs to run with less than full trust.
+
+## Notes
+
+| | |
+|---|---|
+| [Privilege Dropping](./privilege-dropping) | Start privileged, do the setup that needs it, then permanently shed root — the correct `setgid`/`setuid` order, capabilities, and how to verify the drop |
+| [Namespaces](./namespaces) | Per-process virtualized views of kernel resources (pid, mount, net, user, …) — the primitive containers are assembled from |

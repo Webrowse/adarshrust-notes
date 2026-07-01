@@ -1,0 +1,97 @@
+---
+title: Privilege Dropping
+description: "The correct pattern for shedding root after privileged setup — setgid/setuid ordering, saved-set-uid traps, and capabilities."
+tags: [linux, security, capabilities, rust]
+sidebar_position: 1
+difficulty: intermediate
+status: in-progress
+relevance:
+  interview: medium
+  production: high
+---
+
+# Privilege Dropping
+
+**TL;DR** A daemon starts with elevated privileges only long enough to grab the things that *need* them (bind a low port, open a config file, load a key), then permanently drops to an unprivileged uid/gid. Done right, a later compromise of the process can no longer act as root. Done wrong, the process can silently claw root back.
+
+## Mental Model
+
+Borrow root; give it back *before* you touch anything attacker-controlled. Every privileged resource you'll need for the lifetime of the process must be acquired *before* the drop, because after it you no longer have the rights to acquire them. The drop is a one-way door — and the whole point is that it stays shut.
+
+## How It Works
+
+The normal pattern is a fixed sequence:
+
+1. **Do privileged setup first** — bind `:443`, open log/pid files, read secrets. File descriptors opened while privileged keep their access after the drop; the check happens at `open(2)`, not at each `read`.
+2. **Drop supplementary groups** — `setgroups([])`. Easy to forget; if you skip it the process keeps root's secondary group memberships.
+3. **Set the gid** — `setgid(target_gid)`. Must come *before* `setuid`, because once you drop the uid you no longer have permission to change the gid.
+4. **Set the uid** — `setuid(target_uid)`.
+5. **Verify** — try to regain root and confirm it fails (see Gotchas).
+
+The subtlety is *which* uid-setting call you use. A process has three uids: **real**, **effective**, and **saved-set**. `seteuid()` only changes the effective uid and leaves the saved-set-uid at `0`, so the process can call `seteuid(0)` and become root again — that is **not** a drop. `setuid()` *when called as root* sets all three, which is permanent. To be unambiguous, set all three explicitly with `setresuid(uid, uid, uid)` / `setresgid(gid, gid, gid)`.
+
+```rust
+// Rust with the `nix` crate. Order is load-bearing.
+use nix::unistd::{setgroups, setresgid, setresuid, Gid, Uid};
+
+fn drop_privileges(uid: u32, gid: u32) -> nix::Result<()> {
+    let (uid, gid) = (Uid::from_raw(uid), Gid::from_raw(gid));
+
+    setgroups(&[])?;                 // 1. shed supplementary groups
+    setresgid(gid, gid, gid)?;       // 2. gid BEFORE uid
+    setresuid(uid, uid, uid)?;       // 3. real = effective = saved
+
+    // 4. verify the door is shut
+    if nix::unistd::setuid(Uid::from_raw(0)).is_ok() {
+        panic!("privilege drop failed: regained root");
+    }
+    Ok(())
+}
+```
+
+## Core Patterns
+
+**Classic uid/gid drop** — the sequence above. Used by web servers, mail daemons, anything that binds a privileged port then serves untrusted traffic as `nobody`/`www-data`.
+
+**Capabilities instead of monolithic root** — Linux splits root into ~40 discrete capabilities. Rather than run as uid 0, grant only what's needed (e.g. `CAP_NET_BIND_SERVICE` to bind `:443`) and drop the rest. Least privilege without ever being "root."
+
+```rust
+// `caps` crate — keep only CAP_NET_BIND_SERVICE, clear the rest.
+use caps::{CapSet, Capability};
+
+fn restrict_caps() -> anyhow::Result<()> {
+    caps::clear(None, CapSet::Effective)?;
+    caps::clear(None, CapSet::Permitted)?;
+    caps::raise(None, CapSet::Permitted, Capability::CAP_NET_BIND_SERVICE)?;
+    caps::raise(None, CapSet::Effective, Capability::CAP_NET_BIND_SERVICE)?;
+    Ok(())
+}
+```
+
+**Declarative, via the supervisor** — often the cleanest option is to not do it in code at all. systemd drops for you: `User=`, `Group=`, `AmbientCapabilities=CAP_NET_BIND_SERVICE`, `NoNewPrivileges=yes`, `CapabilityBoundingSet=`. The process never runs privileged in the first place.
+
+**`no_new_privs`** — `prctl(PR_SET_NO_NEW_PRIVS, 1)` sets a sticky bit so no `execve` can ever gain privileges (blocks setuid binaries, file capabilities). A cheap belt-and-suspenders after dropping.
+
+## Gotchas
+
+- **`setgid` after `setuid`** — silently fails to change the gid, because you already gave up the privilege needed to do it. Always gid first.
+- **Forgetting `setgroups([])`** — the process keeps root's supplementary group memberships even after uid/gid are dropped. A real, commonly-missed privilege leak.
+- **Using `seteuid` and thinking you dropped** — saved-set-uid stays `0`; the process can trivially regain root. Use `setresuid`/`setuid`, not `seteuid`, for a permanent drop.
+- **Dropping before acquiring privileged resources** — you cannot bind `:443` or open `/etc/ssl/private/*.key` *after* the drop. Order the setup before the drop, or pass the fd in from the supervisor (socket activation).
+- **Threads** — on Linux `setuid` is per-thread at the raw syscall level; glibc broadcasts it to every thread via a signal so the whole process converges. If you bypass libc (raw `syscall`, or another runtime), you can end up with a process where only one thread dropped. Prefer the libc-backed path and drop before spawning threads.
+- **Not verifying** — the drop can partially fail without erroring in the way you expect. Assert that `setuid(0)` now fails before trusting the process.
+
+## Interview Angle
+
+- Know the three uids and *why* order (`setgroups` → `setgid` → `setuid`) matters — this is the classic "explain how a web server binds :443 but runs as an unprivileged user" question.
+- The strong-answer signal is naming the **saved-set-uid** as the reason `seteuid` isn't a real drop, and reaching for **capabilities** as the modern least-privilege alternative to monolithic root.
+
+## Related
+
+import ConceptRef from '@site/src/components/ConceptRef';
+
+<ConceptRef
+  title="Linux Namespaces"
+  href="/docs/systems/linux/namespaces"
+  description="User namespaces are the complementary primitive — instead of dropping from real root, never hold real root at all"
+/>

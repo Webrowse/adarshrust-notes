@@ -3,7 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'adarshrust.notes',
+  title: 'AdarshRust Notes',
   tagline: 'Technical reference — Rust · Backend · Async · Concurrency · Systems',
   favicon: 'img/favicon.ico',
 
@@ -56,7 +56,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/adarsh/adarshrust-notes/edit/main/',
+          editUrl: 'https://github.com/webrowse/adarshrust-notes/edit/main/',
           // Requires git history — enable after first commit
           showLastUpdateTime: false,
           showLastUpdateAuthor: false,
@@ -104,7 +104,7 @@ const config: Config = {
           position: 'left',
         },
         {
-          href: 'https://github.com/adarsh/adarshrust-notes',
+          href: 'https://github.com/webrowse/adarshrust-notes',
           'aria-label': 'GitHub',
           position: 'right',
           className: 'header-github-link',
